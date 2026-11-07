@@ -1,23 +1,37 @@
 [project]
-name = "meu-rh-preguica"
+name = "chico_automage"
 version = "0.0.1"
 description = ""
 authors = [
     {name = "23Edu4rd0",email = "eduardo.vchaves23@gmail.com"}
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.13,<4.0"
 dependencies = [
     "requests (>=2.34.2,<3.0.0)",
     "beautifulsoup4 (>=4.15.0,<5.0.0)",
     "pdfplumber (>=0.11.10,<0.12.0)",
-    "pandas (>=3.1.0,<4.0.0)",
+    "pandas (==3.1.1)",
     "pandas-stubs (>=3.1.0,<3.2.0)",
     "tabula-py (>=2.10.0,<3.0.0)",
     "telebot (>=0.0.5,<0.0.6)",
     "python-dotenv (>=1.2.4,<2.0.0)",
+    "pydantic-settings (>=2.16.2,<3.0.0)",
 ]
 
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.4,<0.18.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[tool.taskipy.tasks]
+lint = 'ruff check .'
+format = 'ruff format .'
+pos_format = 'ruff check . --fix'
