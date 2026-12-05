@@ -5,7 +5,7 @@ import pandas as pd
 import telebot
 from telebot.types import BotCommand, ReplyKeyboardMarkup, KeyboardButton
 
-from services import get_this_week_designation
+from services.services import get_this_week_designation
 
 load_dotenv()
 bot = telebot.TeleBot(str(os.getenv("TELEGRAM_BOT_KEY")))
